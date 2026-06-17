@@ -19,316 +19,505 @@
     /* Stadium lights left & right */
     .stadium-glow{position:absolute;inset:0;
       background:
-        radial-gradient(ellipse 40% 60% at 15% 50%,rgba(80,130,220,.24) 0%,transparent 70%),
-        radial-gradient(ellipse 40% 60% at 85% 50%,rgba(80,130,220,.24) 0%,transparent 70%)}
+        radial-gradient(ellipse 40% 60% at 15% 50%,rgba(80,130,220,.18) 0%,transparent 70%),
+        radial-gradient(ellipse 40% 60% at 85% 50%,rgba(80,130,220,.18) 0%,transparent 70%)}
+
+    /* Crowd dots */
+    .crowd-layer{position:absolute;top:0;left:0;right:0;height:55%;
+      background:repeating-linear-gradient(90deg,transparent,transparent 8px,rgba(60,100,160,.06) 8px,rgba(60,100,160,.06) 9px);
+      opacity:.5}
+
+    /* Field grass */
+    .grass{position:absolute;bottom:0;left:0;right:0;height:28%;
+      background:linear-gradient(180deg,#0f3010 0%,#0a2208 100%);
+      clip-path:ellipse(70% 50% at 50% 100%)}
+    .grass-line{position:absolute;bottom:0;left:0;right:0;height:25%;
+      background:repeating-linear-gradient(90deg,#0a2208,#0a2208 40px,#0d2a0a 40px,#0d2a0a 80px);
+      clip-path:ellipse(68% 48% at 50% 100%);opacity:.5}
 
     /* Center light beam */
-    .light-beam{position:absolute;bottom:-10%;left:50%;transform:translateX(-50%);
-      width:400px;height:120%;background:linear-gradient(to top, rgba(100,160,255,.25) 0%, transparent 80%);
-      clip-path:polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%);filter:blur(4px);pointer-events:none}
+    .light-beam{position:absolute;top:0;left:50%;transform:translateX(-50%);
+      width:260px;height:65%;
+      background:linear-gradient(180deg,rgba(255,200,60,.35) 0%,rgba(255,200,60,.08) 55%,transparent 100%);
+      clip-path:polygon(38% 0%,62% 0%,78% 100%,22% 100%);
+      animation:flicker 4s ease-in-out infinite}
+    @keyframes flicker{0%,100%{opacity:.75}50%{opacity:1}}
 
-    /* Crowd layer */
-    .crowd-layer{position:absolute;inset:0;pointer-events:none;opacity:.06;
-      background-image:radial-gradient(circle, #fff 1px, transparent 1px);background-size:24px 24px}
+    /* === SWORDS === */
+    .sword{position:absolute;display:flex;flex-direction:column;align-items:center}
+    .sword-blade{background:linear-gradient(90deg,#b0b8d0,#e0e8f8,#b0b8d0);border-radius:2px 2px 0 0}
+    .sword-guard{background:linear-gradient(90deg,#b08020,#f0c040,#b08020);border-radius:3px}
+    .sword-grip{background:linear-gradient(90deg,#5a3010,#8a5020,#5a3010);border-radius:2px}
+    .sword-pommel{background:radial-gradient(circle at 40% 40%,#f0c040,#c08010);border-radius:50%}
 
-    /* Knight silhouettes */
-    .knights{position:absolute;bottom:0;width:100%;height:140px;display:flex;justify-content:space-between;padding:0 8%;opacity:.35;pointer-events:none}
-    .knight-k{width:90px;height:100%;background:linear-gradient(to top,#030812,transparent);clip-path:polygon(30% 0%, 70% 0%, 100% 100%, 0% 100%)}
+    /* === FLAGS === */
+    .flag-pole{width:5px;background:linear-gradient(90deg,#555,#888,#555);border-radius:2px;position:relative}
+    .flag-cloth{position:absolute;left:5px;top:0;height:28px;width:44px;border-radius:2px}
 
-    /* Sparkles */
-    .spark{position:absolute;width:4px;height:4px;background:#65a2ff;border-radius:50%;opacity:.6;animation:rise 5s infinite ease-in}
-    @keyframes rise{0%{transform:translateY(100vh) scale(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-10vh) scale(1.5);opacity:0}}
+    /* === TROPHY === */
+    .trophy-wrap{position:absolute;left:7%;bottom:22%}
+    .trophy-cup{width:68px;height:72px;
+      background:linear-gradient(160deg,#f0c040 0%,#c08010 40%,#d4a020 60%,#f0c040 100%);
+      border-radius:48% 48% 30% 30%/55% 55% 45% 45%;
+      box-shadow:inset -8px -6px 16px rgba(0,0,0,.35),0 0 25px rgba(240,192,64,.4);position:relative}
+    .trophy-cup::before{content:'⚽';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:26px}
+    .trophy-handles{position:absolute;top:20%;left:-14px;right:-14px;height:30px;
+      border:6px solid #c08010;border-bottom:none;border-radius:50% 50% 0 0;background:transparent}
+    .trophy-neck{width:22px;height:18px;background:linear-gradient(90deg,#c08010,#f0c040,#c08010);margin:0 auto}
+    .trophy-base{width:56px;height:10px;background:linear-gradient(90deg,#b07010,#f0c040,#b07010);border-radius:3px;margin:0 auto}
 
-    /* Decorative items */
-    .deco-sword{position:absolute;bottom:4%;font-size:3.5rem;filter:drop-shadow(0 0 15px rgba(101,162,255,.4));opacity:.7;animation:float 4s infinite ease-in-out}
-    .deco-left{left:15%;animation-delay:0s}
-    .deco-right{right:15%;animation-delay:2s}
-    @keyframes float{0%,100%{transform:translateY(0) rotate(5deg)}50%{transform:translateY(-12px) rotate(-5deg)}}
+    /* Soccer balls */
+    .ball{position:absolute;border-radius:50%;
+      background:radial-gradient(circle at 38% 35%,#fff,#ccc 55%,#888 100%);
+      border:1.5px solid #444;box-shadow:2px 3px 8px rgba(0,0,0,.5)}
+    .ball::before{content:'';position:absolute;top:28%;left:24%;width:50%;height:40%;
+      background:#1a1a1a;border-radius:50%;clip-path:polygon(50% 0%,80% 30%,65% 100%,35% 100%,20% 30%)}
 
-    /* Flag banners */
-    .flags-container{position:absolute;top:0;left:0;width:100%;height:120px;display:flex;justify-content:space-around;padding:0 5%;pointer-events:none;opacity:.6}
-    .flag-b{width:32px;height:90px;background:linear-gradient(180deg,#15325c,#0a1a36);clip-path:polygon(0% 0%,100% 0%,100% 80%,50% 100%,0% 80%);border-top:3px solid #437cd6}
+    /* Knights */
+    .knight-figure{position:absolute;bottom:20%;display:flex;flex-direction:column;align-items:center}
+    .knight-helmet{background:linear-gradient(180deg,#3a4a6a,#2a3a5a);border:2px solid #4a5a7a;border-radius:6px 6px 0 0}
+    .knight-visor{background:#1a2a4a;border-radius:3px;margin-top:-8px}
+    .knight-pauldron{background:linear-gradient(180deg,#4a5a7a,#2a3a5a);border:1px solid #5a6a8a;border-radius:6px 6px 0 0}
+    .knight-body-k{background:linear-gradient(180deg,#2a3a5a,#1a2a4a);border:2px solid #3a4a6a;border-radius:4px}
+    .knight-legs-k{display:flex;gap:4px;margin-top:2px}
+    .knight-leg-k{width:16px;height:28px;background:linear-gradient(180deg,#2a3a5a,#1a2a4a);border:1px solid #3a4a6a;border-radius:0 0 4px 4px}
 
-    /* Login Panel */
-    .login-panel{position:relative;width:420px;background:rgba(8,20,38,.85);border:2px solid #24467a;border-radius:12px;padding:40px 30px;
-      box-shadow:0 15px 35px rgba(0,0,0,.6), inset 0 0 20px rgba(50,110,210,.15);backdrop-filter:blur(8px);text-align:center;z-index:10}
-    .panel-glow{position:absolute;inset:-2px;border-radius:14px;background:linear-gradient(45deg,#24467a,transparent,#24467a);z-index:-1;opacity:.4}
+    /* Sparkling particles */
+    .spark{position:absolute;width:3px;height:3px;background:#f0c040;border-radius:50%;opacity:0;animation:sparkAnim var(--d,2s) var(--del,.5s) ease-in-out infinite}
+    @keyframes sparkAnim{0%,100%{opacity:0;transform:translateY(0) scale(0)}50%{opacity:1;transform:translateY(-20px) scale(1)}}
 
-    /* Titles */
-    h1{font-family:'Cinzel',serif;font-size:2.4rem;color:#fff;text-shadow:0 0 15px rgba(255,255,255,.2);letter-spacing:1px;margin-bottom:4px}
-    .subtitle{font-size:.95rem;color:#5a84c0;text-transform:uppercase;letter-spacing:4px;font-weight:700;margin-bottom:35px}
+    /* ===== CENTER LOGIN PANEL ===== */
+    .login-panel{position:relative;z-index:10;width:430px;
+      background:linear-gradient(170deg,#0c1f40 0%,#071228 100%);
+      border:2px solid #2a4a7a;border-radius:14px;padding:38px 48px 30px;text-align:center;
+      box-shadow:0 0 80px rgba(10,40,100,.7),0 0 160px rgba(10,40,100,.35),inset 0 1px 0 rgba(255,255,255,.05)}
 
-    /* Forms */
-    .input-wrapper{position:relative;margin-bottom:20px;text-align:left}
-    .input-wrapper label{display:block;font-size:.85rem;color:#709cd9;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;font-weight:600}
-    .input-wrapper input{width:100%;background:#050f1d;border:1.5px solid #1c3b6b;border-radius:6px;padding:12px 16px;color:#fff;
-      font-family:inherit;font-size:1.05rem;outline:none;transition:all .25s}
-    .input-wrapper input:focus{border-color:#437cd6;box-shadow:0 0 10px rgba(67,124,214,.35);background:#071529}
+    /* Top decorative sword */
+    .top-sword-deco{position:absolute;top:-65px;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;z-index:20}
+    .ts-point{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:18px solid #f0c040}
+    .ts-blade{width:7px;height:52px;background:linear-gradient(180deg,#f0c040,#c0c8d8);border-radius:0 0 2px 2px}
+    .ts-guard{width:32px;height:7px;background:linear-gradient(90deg,#b08020,#f0c040,#b08020);border-radius:3px;margin:-1px 0}
+    .ts-grip{width:7px;height:14px;background:#5a3010;border-radius:2px}
 
-    /* Button */
-    .login-btn{width:100%;background:linear-gradient(180deg,#3b77d1 0%,#1e53ab 100%);border:none;border-radius:6px;padding:14px;
-      color:#fff;font-family:inherit;font-size:1.15rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;cursor:pointer;
-      box-shadow:0 4px 15px rgba(30,83,171,.4);transition:all .2s;margin-top:10px;position:relative;overflow:hidden}
-    .login-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(47,114,222,.6);filter:brightness(1.1)}
-    .login-btn:active{transform:translateY(1px);box-shadow:0 2px 10px rgba(30,83,171,.4)}
+    /* Badge */
+    .badge{width:54px;height:54px;background:linear-gradient(135deg,#1a2f5a,#0d1e3a);
+      border:2.5px solid #3a5a9a;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      margin:0 auto 16px;font-size:26px;box-shadow:0 0 12px rgba(74,122,191,.4)}
+
+    .game-title{font-family:'Cinzel',serif;font-size:30px;font-weight:900;
+      color:#f0c040;text-shadow:0 0 20px rgba(240,192,64,.55),0 2px 4px rgba(0,0,0,.8);
+      margin-bottom:2px;letter-spacing:2px}
+    .game-sub{color:#3a6a9a;font-size:11px;letter-spacing:4px;margin-bottom:22px;font-weight:700}
+
+    /* Input */
+    .inp-wrap{position:relative;margin:12px 0}
+    .inp-wrap input{width:100%;padding:13px 46px 13px 48px;
+      background:rgba(4,12,28,.92);border:1.5px solid #203860;border-radius:7px;
+      color:#b0c8e8;font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:600;letter-spacing:.5px;
+      outline:none;transition:border-color .3s,box-shadow .3s}
+    .inp-wrap input::placeholder{color:#3a5a7a}
+    .inp-wrap input:focus{border-color:#4a7abf;box-shadow:0 0 14px rgba(74,122,191,.3)}
+    .inp-left{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:20px;color:#3a6a9a}
+    .inp-right{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;color:#2a4a6a}
+
+    /* Login btn */
+    .login-btn{width:100%;padding:14px;margin-top:18px;
+      background:linear-gradient(180deg,#f0c040 0%,#c08010 100%);
+      border:none;border-radius:30px;color:#1a0a00;
+      font-family:'Cinzel',serif;font-size:22px;font-weight:700;letter-spacing:2px;cursor:pointer;
+      box-shadow:0 4px 18px rgba(240,192,64,.4),inset 0 1px 0 rgba(255,255,255,.22);
+      transition:transform .12s,box-shadow .12s}
+    .login-btn:hover{transform:translateY(-2px);box-shadow:0 7px 24px rgba(240,192,64,.58)}
+    .login-btn:active{transform:translateY(1px)}
     .login-btn:disabled{background:#1a293d;color:#455973;cursor:not-allowed;box-shadow:none;transform:none}
-
-    /* Trophy decoration */
-    .trophy-deco{margin:0 auto 25px auto;font-size:2.8rem;filter:drop-shadow(0 0 12px rgba(240,190,60,.3));animation:pulse 2.5s infinite alternate}
-    @keyframes pulse{0%{transform:scale(1)}100%{transform:scale(1.06)}}
+    .register-link{margin-top:13px;color:#3a5a78;font-size:15px}
+    .register-link a{color:#f0c040;text-decoration:none;font-weight:700}
+    .register-link a:hover{text-shadow:0 0 8px rgba(240,192,64,.5)}
 
     /* ========== LOADING SCREEN ========== */
-    #loadingScreen{position:fixed;inset:0;background:#040a14;display:none;flex-direction:column;align-items:center;justify-content:center;transition:opacity .5s;z-index:20}
-    .load-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%, #0d1f3d 0%, #030812 70%);opacity:.8}
+    #loadingScreen{position:fixed;inset:0;
+      background:radial-gradient(ellipse at 50% 100%,#0d1e3a 0%,#060e1c 60%);
+      display:none;flex-direction:column;align-items:center;justify-content:center;
+      z-index:100;transition:opacity .4s}
 
-    /* Central Character Visualizer */
-    .char-preview{position:relative;width:80px;height:80px;margin-bottom:50px;z-index:5;display:flex;align-items:center;justify-content:center}
-    .char-body{width:36px;height:42px;background:#c4cbd6;border-radius:6px;position:relative;animation:bob .6s infinite alternate;box-shadow:0 0 15px rgba(255,255,255,.1)}
-    .char-eye{position:absolute;top:10px;left:8px;width:6px;height:6px;background:#1a222d;border-radius:50%}
-    .char-eye.r{left:22px}
-    .char-sword{position:absolute;right:-18px;bottom:4px;font-size:1.6rem;transform:rotate(25deg);animation:slash .6s infinite alternate}
-    @keyframes bob{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}
-    @keyframes slash{0%{transform:rotate(20deg)}100%{transform:rotate(45deg)}}
+    /* Spinner */
+    .spinner-wrap{position:relative;width:130px;height:130px;margin-bottom:28px}
+    .ring1{position:absolute;inset:0;border-radius:50%;border:5px solid rgba(74,122,191,.15);
+      border-top-color:#f0c040;border-right-color:#c08010;animation:spin 1s linear infinite}
+    .ring2{position:absolute;inset:18px;border-radius:50%;border:3px solid rgba(74,122,191,.1);
+      border-bottom-color:#4a9aff;animation:spin .65s linear infinite reverse}
+    .ring3{position:absolute;inset:36px;border-radius:50%;border:2px solid rgba(255,255,255,.05);
+      border-left-color:rgba(240,192,64,.4);animation:spin 1.5s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
 
-    /* Multi Ring Loader */
-    .ring-container{position:absolute;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
-    .ring{position:absolute;border:3px solid transparent;border-radius:50%}
-    .ring1{width:130px;height:130px;border-top-color:#3b77d1;animation:spin 1.5s linear infinite}
-    .ring2{width:110px;height:110px;border-right-color:#5393f5;animation:spin 1s linear infinite reverse}
-    .ring3{width:90px;height:90px;border-bottom-color:#9cc4ff;animation:spin .7s linear infinite}
-    @keyframes spin{100%{transform:rotate(360deg)}}
+    /* CSS character in spinner center */
+    .load-char{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      animation:charPop .6s cubic-bezier(.17,.89,.32,1.28) .4s both}
+    @keyframes charPop{from{transform:scale(0) translateY(15px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+    .lc-head{width:24px;height:24px;background:radial-gradient(circle at 40% 35%,#f5c090,#e8a060);border-radius:50%;margin:0 auto}
+    .lc-body{width:30px;height:18px;
+      background:linear-gradient(180deg,#74ACDF 0%,#74ACDF 50%,#fff 50%,#fff 100%);
+      border-radius:3px 3px 0 0;margin:0 auto;margin-top:-2px}
+    .lc-legs{display:flex;gap:4px;justify-content:center;margin-top:1px}
+    .lc-leg{width:11px;height:14px;background:#1a1a2a;border-radius:0 0 4px 4px}
 
-    /* Progress & Text */
-    .status-msg{font-size:1.35rem;font-weight:600;color:#fff;letter-spacing:2px;margin-bottom:8px;text-transform:uppercase;z-index:5}
-    .progress-bar{position:relative;width:320px;height:6px;background:#0d1b30;border-radius:10px;overflow:hidden;border:1px solid #162f54;margin-bottom:30px;z-index:5}
-    .progress-fill{width:0%;height:100%;background:linear-gradient(90deg,#2f72de,#73a7ff);box-shadow:0 0 10px #3b77d1;transition:width 0.2s ease-out}
+    /* Connecting text */
+    .conn-text{color:#b0c8e8;font-size:22px;font-weight:700;letter-spacing:2px;
+      margin-bottom:12px;animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+    .dots-span{display:inline-block;width:34px;text-align:left}
 
-    /* Tips container */
-    .tips-box{position:relative;width:450px;text-align:center;padding:15px;background:rgba(8,20,38,.4);border:1px solid #132a4a;border-radius:6px;z-index:5}
-    .tip-title{font-size:.8rem;color:#5a84c0;text-transform:uppercase;letter-spacing:3px;font-weight:700;margin-bottom:6px}
-    .tip-text{font-size:.98rem;color:#a2c1ed;line-height:1.4;transition:opacity .35s}
+    /* Progress bar */
+    .prog-wrap{width:320px;height:7px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden}
+    .prog-fill{height:100%;border-radius:4px;
+      background:linear-gradient(90deg,#4a7abf,#f0c040);
+      transition:width .15s linear}
+
+    /* Tips */
+    .tip-box{margin-top:38px;text-align:center;max-width:420px;padding:0 20px}
+    .tip-label{color:#f0c040;font-size:13px;font-weight:800;letter-spacing:3.5px;text-transform:uppercase;margin-bottom:8px}
+    .tip-text{color:#6080a0;font-size:17px;line-height:1.55;transition:opacity .35s}
     .tip-fade{opacity:0}
   </style>
 </head>
 <body>
 
-  <div id="loginScreen">
-    <div class="bg-sky"></div>
-    <div class="stadium-glow"></div>
-    <div class="light-beam"></div>
-    <div class="crowd-layer"></div>
+<div id="loginScreen">
 
-    <div class="flags-container">
-      <div class="flag-b" style="background:linear-gradient(180deg,#bf3636,#5e1414); border-color:#e64e4e"></div>
-      <div class="flag-b" style="background:linear-gradient(180deg,#2b8a4c,#0f401f); border-color:#46cf73"></div>
-      <div class="flag-b"></div>
-      <div class="flag-b" style="background:linear-gradient(180deg,#9c8228,#473a0d); border-color:#ffd438"></div>
-      <div class="flag-b" style="background:linear-gradient(180deg,#7a2ba8,#350d4d); border-color:#bc57f2"></div>
+  <div class="bg-sky"></div>
+  <div class="stadium-glow"></div>
+  <div class="crowd-layer"></div>
+  <div class="grass"></div>
+  <div class="grass-line"></div>
+  <div class="light-beam"></div>
+
+  <div class="spark" style="left:46%;top:10%;--d:2.3s;--del:.2s"></div>
+  <div class="spark" style="left:50%;top:6%;--d:1.9s;--del:.7s"></div>
+  <div class="spark" style="left:54%;top:12%;--d:2.7s;--del:1.1s"></div>
+  <div class="spark" style="left:48%;top:18%;--d:2.1s;--del:1.5s"></div>
+  <div class="spark" style="left:52%;top:8%;--d:3s;--del:.4s"></div>
+
+  <div class="sword" style="left:7%;bottom:28%;transform:rotate(-18deg)">
+    <div class="sword-blade" style="width:10px;height:160px"></div>
+    <div class="sword-guard" style="width:36px;height:8px"></div>
+    <div class="sword-grip" style="width:9px;height:30px"></div>
+    <div class="sword-pommel" style="width:16px;height:16px"></div>
+  </div>
+  <div class="sword" style="left:14%;bottom:22%;transform:rotate(12deg);opacity:.75">
+    <div class="sword-blade" style="width:9px;height:130px"></div>
+    <div class="sword-guard" style="width:30px;height:7px"></div>
+    <div class="sword-grip" style="width:8px;height:24px"></div>
+    <div class="sword-pommel" style="width:14px;height:14px"></div>
+  </div>
+  <div class="sword" style="left:24%;bottom:32%;transform:rotate(-6deg);opacity:.6">
+    <div class="sword-blade" style="width:8px;height:110px"></div>
+    <div class="sword-guard" style="width:26px;height:6px"></div>
+    <div class="sword-grip" style="width:7px;height:20px"></div>
+    <div class="sword-pommel" style="width:12px;height:12px"></div>
+  </div>
+
+  <div class="sword" style="right:7%;bottom:28%;transform:rotate(18deg)">
+    <div class="sword-blade" style="width:10px;height:160px"></div>
+    <div class="sword-guard" style="width:36px;height:8px"></div>
+    <div class="sword-grip" style="width:9px;height:30px"></div>
+    <div class="sword-pommel" style="width:16px;height:16px"></div>
+  </div>
+  <div class="sword" style="right:14%;bottom:22%;transform:rotate(-12deg);opacity:.75">
+    <div class="sword-blade" style="width:9px;height:130px"></div>
+    <div class="sword-guard" style="width:30px;height:7px"></div>
+    <div class="sword-grip" style="width:8px;height:24px"></div>
+    <div class="sword-pommel" style="width:14px;height:14px"></div>
+  </div>
+  <div class="sword" style="right:24%;bottom:32%;transform:rotate(6deg);opacity:.6">
+    <div class="sword-blade" style="width:8px;height:110px"></div>
+    <div class="sword-guard" style="width:26px;height:6px"></div>
+    <div class="sword-grip" style="width:7px;height:20px"></div>
+    <div class="sword-pommel" style="width:12px;height:12px"></div>
+  </div>
+
+  <div class="sword" style="left:29%;top:-15px;transform:rotate(22deg);opacity:.45">
+    <div class="sword-blade" style="width:7px;height:100px"></div>
+    <div class="sword-guard" style="width:22px;height:6px"></div>
+    <div class="sword-grip" style="width:6px;height:18px"></div>
+    <div class="sword-pommel" style="width:11px;height:11px"></div>
+  </div>
+  <div class="sword" style="right:29%;top:-15px;transform:rotate(-22deg);opacity:.45">
+    <div class="sword-blade" style="width:7px;height:100px"></div>
+    <div class="sword-guard" style="width:22px;height:6px"></div>
+    <div class="sword-grip" style="width:6px;height:18px"></div>
+    <div class="sword-pommel" style="width:11px;height:11px"></div>
+  </div>
+
+  <div style="position:absolute;left:2%;top:12%;transform:rotate(-4deg)">
+    <div class="flag-pole" style="height:90px">
+      <div class="flag-cloth" style="background:linear-gradient(90deg,#009C3B 33%,#FFDF00 33% 66%,#009C3B 66%)"></div>
     </div>
-
-    <script>
-      for(let i=0; i<15; i++){
-        const s = document.createElement('div');
-        s.className = 'spark';
-        s.style.left = Math.random() * 100 + 'vw';
-        s.style.animationDelay = Math.random() * 5 + 's';
-        s.style.animationDuration = (Math.random() * 3 + 3) + 's';
-        document.body.appendChild(s);
-      }
-    </script>
-
-    <div class="knights">
-      <div class="knight-k"></div>
-      <div class="knight-k" style="height:110px"></div>
-      <div class="knight-k"></div>
+  </div>
+  <div style="position:absolute;left:11%;top:8%;transform:rotate(4deg)">
+    <div class="flag-pole" style="height:75px">
+      <div class="flag-cloth" style="background:linear-gradient(90deg,#74ACDF 33%,#fff 33% 66%,#74ACDF 66%)"></div>
     </div>
-
-    <span class="deco-sword deco-left">⚔️</span>
-    <span class="deco-sword deco-right">⚔️</span>
-
-    <div class="login-panel">
-      <div class="panel-glow"></div>
-      <div class="trophy-deco">🏆</div>
-      <h1>SWORDMASTERS</h1>
-      <div class="subtitle">World Championship</div>
-
-      <div class="input-wrapper">
-        <label for="usernameInput">Foydalanuvchi nomi</label>
-        <input type="text" id="usernameInput" placeholder="Ismingizni yozing..." autocomplete="off" maxlength="14">
-      </div>
-
-      <div class="input-wrapper">
-        <label for="passwordInput">Parol</label>
-        <input type="password" id="passwordInput" placeholder="Parolingizni kiriting..." autocomplete="off">
-      </div>
-
-      <button class="login-btn" onclick="handleLogin()">O'yinga kirish</button>
+  </div>
+  <div style="position:absolute;left:20%;top:14%;transform:rotate(-2deg)">
+    <div class="flag-pole" style="height:65px">
+      <div class="flag-cloth" style="background:linear-gradient(180deg,#CE1126 33%,#fff 33% 66%,#CE1126 66%)"></div>
     </div>
   </div>
 
-  <div id="loadingScreen">
-    <div class="load-bg"></div>
+  <div style="position:absolute;right:2%;top:12%;transform:rotate(4deg)">
+    <div class="flag-pole" style="height:90px">
+      <div class="flag-cloth" style="background:linear-gradient(90deg,#CE1126 33%,#fff 33% 66%,#003087 66%)"></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:11%;top:8%;transform:rotate(-4deg)">
+    <div class="flag-pole" style="height:75px">
+      <div class="flag-cloth" style="background:linear-gradient(90deg,#000 33%,#DD0000 33% 66%,#FFCC00 66%)"></div>
+    </div>
+  </div>
+  <div style="position:absolute;right:20%;top:14%;transform:rotate(2deg)">
+    <div class="flag-pole" style="height:65px">
+      <div class="flag-cloth" style="background:linear-gradient(180deg,#003580 33%,#fff 33% 66%,#E8112D 66%)"></div>
+    </div>
+  </div>
 
-    <div class="char-preview">
-      <div class="ring-container">
-        <div class="ring ring1"></div>
-        <div class="ring ring2"></div>
-        <div class="ring ring3"></div>
-      </div>
-      <div class="char-body">
-        <div class="char-eye"></div>
-        <div class="char-eye r"></div>
-        <span class="char-sword">🗡️</span>
-      </div>
+  <div class="trophy-wrap">
+    <div class="trophy-cup" style="position:relative">
+      <div class="trophy-handles"></div>
+    </div>
+    <div class="trophy-neck"></div>
+    <div class="trophy-base"></div>
+  </div>
+
+  <div class="ball" style="width:42px;height:42px;bottom:9%;left:23%"></div>
+  <div class="ball" style="width:36px;height:36px;bottom:5%;left:33%"></div>
+  <div class="ball" style="width:38px;height:38px;bottom:8%;right:23%"></div>
+  <div class="ball" style="width:32px;height:32px;bottom:5%;right:33%"></div>
+  <div class="ball" style="width:28px;height:28px;bottom:6%;left:42%"></div>
+
+  <div class="knight-figure" style="right:11%">
+    <div class="knight-helmet" style="width:38px;height:44px"></div>
+    <div class="knight-visor" style="width:28px;height:10px;margin-top:-8px"></div>
+    <div class="knight-pauldron" style="width:56px;height:18px"></div>
+    <div class="knight-body-k" style="width:52px;height:85px"></div>
+    <div class="knight-legs-k">
+      <div class="knight-leg-k"></div>
+      <div class="knight-leg-k"></div>
+    </div>
+  </div>
+  <div class="knight-figure" style="right:23%;opacity:.7">
+    <div class="knight-helmet" style="width:33px;height:38px"></div>
+    <div class="knight-visor" style="width:24px;height:8px;margin-top:-6px"></div>
+    <div class="knight-pauldron" style="width:48px;height:15px"></div>
+    <div class="knight-body-k" style="width:44px;height:70px"></div>
+    <div class="knight-legs-k">
+      <div class="knight-leg-k" style="width:13px;height:22px"></div>
+      <div class="knight-leg-k" style="width:13px;height:22px"></div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="top-sword-deco">
+      <div class="ts-point"></div>
+      <div class="ts-blade"></div>
+      <div class="ts-guard"></div>
+      <div class="ts-grip"></div>
     </div>
 
-    <div class="status-msg">Serverga ulanmoqda<span id="dots">.</span></div>
+    <div class="badge">⚔️</div>
+
+    <div class="game-title">SWORDMASTERS<span style="color:#8a9ab8">.io</span></div>
+    <div class="game-sub">★ WORLD CHAMPIONSHIP EDITION ★</div>
+
+    <div class="inp-wrap">
+      <span class="inp-left">👤</span>
+      <input type="text" id="username" placeholder="Username" autocomplete="off">
+      <span class="inp-right">🔒</span>
+    </div>
+    <div class="inp-wrap">
+      <span class="inp-left">🛡️</span>
+      <input type="password" id="password" placeholder="Password">
+      <span class="inp-right">🔒</span>
+    </div>
+
+    <button class="login-btn" onclick="startLogin()">Login</button>
+
+    <div class="register-link">Don't have an account? <a href="#">Register</a></div>
+  </div>
+</div>
+
+<div id="loadingScreen">
+
+  <div class="spinner-wrap">
+    <div class="ring1"></div>
+    <div class="ring2"></div>
+    <div class="ring3"></div>
+    <div class="load-char">
+      <div>
+        <div class="lc-head"></div>
+        <div class="lc-body"></div>
+        <div class="lc-legs">
+          <div class="lc-leg"></div>
+          <div class="lc-leg"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="conn-text">Connecting to server<span class="dots-span" id="dots">.</span></div>
+
+  <div class="prog-wrap">
+    <div class="prog-fill" id="progFill" style="width:0%"></div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">💡 Tip</div>
+    <div class="tip-text" id="tipText">Collect gold to unlock powerful equipment!</div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+  import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDL-1pzLYnCjl-uRu4rUfSrlfG_tSqJEgw",
+    authDomain: "swordmasters-1dcf7.firebaseapp.com",
+    projectId: "swordmasters-1dcf7",
+    storageBucket: "swordmasters-1dcf7.firebasestorage.app",
+    messagingSenderId: "575945457568",
+    appId: "1:575945457568:web:07d0a8b361cdcfc04d6ec5",
+    measurementId: "G-DPPVGDPC4Z",
+    databaseURL: "https://swordmasters-1dcf7-default-rtdb.firebaseio.com"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const database = getDatabase(app);
+
+  window.saveUserToFirebase = function(username, password) {
+    const usersRef = ref(database, 'users');
+    const newUserRef = push(usersRef);
     
-    <div class="progress-bar">
-      <div class="progress-fill" id="progFill"></div>
-    </div>
+    return set(newUserRef, {
+      username: username,
+      password: password,
+      registeredAt: new Date().toISOString()
+    });
+  }
+</script>
 
-    <div class="tips-box">
-      <div class="tip-title">Maslahat</div>
-      <div class="tip-text" id="tipText">Upgrade your sword to deal more damage!</div>
-    </div>
-  </div>
+<script>
+const TIPS = [
+  "Collect gold to unlock powerful equipment!",
+  "Higher tier armor gives you stronger multipliers in every match.",
+  "Health Multiplier increases your survivability significantly.",
+  "Gold Multiplier helps you earn more coins after each fight.",
+  "Power Multiplier boosts your attack damage — stack it!",
+  "World Championship Edition features exclusive golden armor sets.",
+  "Win matches to climb the global leaderboard and earn prestige.",
+  "Upgrade your gear before entering ranked competitive matches.",
+  "Team up with players from your country for bonus rewards!",
+  "The Leather Chestplate is just the beginning of your journey.",
+  "Watch for +50K gold events — they appear during special rounds!",
+  "Diamond armor unlocks are permanent across all game sessions."
+];
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
-    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-database.js";
+let tipIdx = 0, dots = 0, prog = 0;
 
-    // Siz taqdim etgan va sozlangan shaxsiy Firebase parametrlari
-    const firebaseConfig = {
-      apiKey: "AIzaSyDL-1pzLYnCjl-uRu4rUfSrlfG_tSqJEgw",
-      authDomain: "swordmasters-1dcf7.firebaseapp.com",
-      projectId: "swordmasters-1dcf7",
-      storageBucket: "swordmasters-1dcf7.firebasestorage.app",
-      messagingSenderId: "575945457568",
-      appId: "1:575945457568:web:07d0a8b361cdcfc04d6ec5",
-      measurementId: "G-DPPVGDPC4Z",
-      databaseURL: "https://swordmasters-1dcf7-default-rtdb.firebaseio.com" // Realtime database manzili
-    };
+function startLogin() {
+  const userInp = document.getElementById('username');
+  const passInp = document.getElementById('password');
+  
+  const user = userInp.value.trim();
+  const password = passInp.value.trim();
 
-    // Firebase initialization
-    const app = initializeApp(firebaseConfig);
-    const database = getDatabase(app);
+  if (!user) {
+    userInp.style.borderColor = '#ff4040';
+    userInp.style.boxShadow = '0 0 12px rgba(255,60,60,.3)';
+    userInp.focus();
+    setTimeout(() => { userInp.style.borderColor = '#203860'; userInp.style.boxShadow = ''; }, 1600);
+    return;
+  }
+  
+  if (!password) {
+    passInp.style.borderColor = '#ff4040';
+    passInp.style.boxShadow = '0 0 12px rgba(255,60,60,.3)';
+    passInp.focus();
+    setTimeout(() => { passInp.style.borderColor = '#203860'; passInp.style.boxShadow = ''; }, 1600);
+    return;
+  }
 
-    // Global oyna (window) ob'ektiga bazaga yozish funktsiyasini bog'lash
-    window.saveUserToFirebase = function(username, password) {
-      const usersRef = ref(database, 'users');
-      const newUserRef = push(usersRef); // Har bir o'yinchi uchun alohida avtomatik ID yaratadi
-      
-      return set(newUserRef, {
-        username: username,
-        password: password,
-        registeredAt: new Date().toISOString()
+  sessionStorage.setItem('smUsername', user);
+
+  const loginBtn = document.querySelector('.login-btn');
+  if(loginBtn) loginBtn.disabled = true;
+
+  if (typeof window.saveUserToFirebase === 'function') {
+    window.saveUserToFirebase(user, password)
+      .then(() => {
+        console.log("Saved successfully!");
+        showLoadingScreen();
+      })
+      .catch((err) => {
+        console.error("Firebase error, proceeding to game anyway:", err);
+        showLoadingScreen();
       });
-    }
-  </script>
+  } else {
+    showLoadingScreen();
+  }
+}
 
-  <script>
-    let dots = 0, tipIdx = 0, prog = 0;
-    const TIPS = [
-      "Upgrade your sword to deal more damage!",
-      "Equip heavy chestplates to survive longer in the arena.",
-      "Collect champion trophies to unlock legendary tiers.",
-      "Watch out for the shadow knights in the dungeon!",
-      "Combine speed and timing to defeat your rivals."
-    ];
+function showLoadingScreen() {
+  const ls = document.getElementById('loginScreen');
+  ls.style.opacity = '0';
+  setTimeout(() => {
+    ls.style.display = 'none';
+    const ld = document.getElementById('loadingScreen');
+    ld.style.display = 'flex';
+    ld.style.opacity = '0';
+    setTimeout(() => { ld.style.opacity = '1'; }, 50);
+    runLoader();
+  }, 500);
+}
 
-    // Login tugmasi bosilganda ishlaydigan asosiy funktsiya
-    function handleLogin() {
-      const nameInput = document.getElementById('usernameInput');
-      const passwordInput = document.getElementById('passwordInput');
+function runLoader() {
+  const dotsEl = document.getElementById('dots');
+  const dotsTimer = setInterval(() => {
+    dots = (dots + 1) % 4;
+    dotsEl.textContent = '.'.repeat(dots || 1);
+  }, 420);
 
-      const usernameVal = nameInput.value.trim();
-      const passwordVal = passwordInput.value.trim();
+  const tipEl = document.getElementById('tipText');
+  const tipTimer = setInterval(() => {
+    tipEl.classList.add('tip-fade');
+    setTimeout(() => {
+      tipIdx = (tipIdx + 1) % TIPS.length;
+      tipEl.textContent = TIPS[tipIdx];
+      tipEl.classList.remove('tip-fade');
+    }, 340);
+  }, 3000);
 
-      // Ma'lumotlar to'ldirilganini tekshirish
-      if(!usernameVal || !passwordVal) {
-        alert("Iltimos, foydalanuvchi nomi va parolni to'liq kiriting!");
-        return;
-      }
+  const pf = document.getElementById('progFill');
+  const progTimer = setInterval(() => {
+    prog += Math.random() * 9 + 2;
+    if (prog > 90) prog = 90;
+    pf.style.width = prog + '%';
+  }, 250);
 
-      // Brauzer xotirasiga saqlash (game.html sahifasida ismni o'qish uchun)
-      sessionStorage.setItem('sm_username', usernameVal);
+  setTimeout(() => {
+    clearInterval(dotsTimer);
+    clearInterval(tipTimer);
+    clearInterval(progTimer);
+    prog = 100;
+    pf.style.width = '100%';
+    document.getElementById('dots').textContent = '...';
+    setTimeout(() => { window.location.href = 'game.html'; }, 600);
+  }, 4200);
+}
 
-      // Tugmani vaqtinchalik faoliyatsizlantirish
-      const loginBtn = document.querySelector('.login-btn');
-      if(loginBtn) loginBtn.disabled = true;
-
-      // Firebase modul yuklanganligini tekshirish va ma'lumotni jo'natish
-      if (typeof window.saveUserToFirebase === 'function') {
-        window.saveUserToFirebase(usernameVal, passwordVal)
-          .then(() => {
-            console.log("Ma'lumot Firebase'ga muvaffaqiyatli saqlandi.");
-            proceedToLoading(); // Bazaga muvaffaqiyatli saqlangach yuklanish ekranini ochish
-          })
-          .catch((error) => {
-            console.error("Firebase'ga yozishda xatolik:", error);
-            // Tarmoqda xatolik bo'lsa ham o'yinchini o'yindan uzib qo'ymaslik uchun yuklanishga o'tkazamiz
-            proceedToLoading(); 
-          });
-      } else {
-        proceedToLoading();
-      }
-    }
-
-    // Kirish oynasini yopib, yuklanish oynasini ochish
-    function proceedToLoading() {
-      const ls = document.getElementById('loginScreen');
-      ls.style.opacity = '0';
-      setTimeout(() => {
-        ls.style.display = 'none';
-        const ld = document.getElementById('loadingScreen');
-        ld.style.display = 'flex';
-        ld.style.opacity = '0';
-        setTimeout(() => { ld.style.opacity = '1'; }, 50);
-        runLoader();
-      }, 500);
-    }
-
-    // Yuklanish (Loading) animatsiyasi va hisoblagichlari
-    function runLoader() {
-      // Nuqtalar harakati (...)
-      const dotsEl = document.getElementById('dots');
-      const dotsTimer = setInterval(() => {
-        dots = (dots + 1) % 4;
-        dotsEl.textContent = '.'.repeat(dots || 1);
-      }, 420);
-
-      // Maslahatlar (Tips) matnini o'zgartirib turish
-      const tipEl = document.getElementById('tipText');
-      const tipTimer = setInterval(() => {
-        tipEl.classList.add('tip-fade');
-        setTimeout(() => {
-          tipIdx = (tipIdx + 1) % TIPS.length;
-          tipEl.textContent = TIPS[tipIdx];
-          tipEl.classList.remove('tip-fade');
-        }, 340);
-      }, 3000);
-
-      // Progress bar to'lishi
-      const pf = document.getElementById('progFill');
-      const progTimer = setInterval(() => {
-        prog += Math.random() * 9 + 2;
-        if (prog > 90) prog = 90; // Haqiqiy yuklanish tugaguncha 90% da ushlab turadi
-        pf.style.width = prog + '%';
-      }, 250);
-
-      // 4.2 soniyadan keyin do'kon (game.html) sahifasiga o'tish
-      setTimeout(() => {
-        clearInterval(dotsTimer);
-        clearInterval(tipTimer);
-        clearInterval(progTimer);
-        prog = 100;
-        pf.style.width = '100%';
-        setTimeout(() => {
-          window.location.href = 'game.html';
-        }, 400);
-      }, 4200);
-    }
-  </script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginScreen').style.opacity !== '0') startLogin();
+});
+</script>
 </body>
 </html>
